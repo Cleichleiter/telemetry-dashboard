@@ -1,0 +1,25 @@
+﻿rules:
+  - id: cpu_high
+    metric: cpu.percent
+    op: ">"
+    value: 90
+    for_seconds: 120
+    severity: high
+
+  - id: mem_high
+    metric: mem.used_percent
+    op: ">"
+    value: 90
+    for_seconds: 120
+    severity: high
+
+  # Example Windows disk free percent on C:
+  # (disk.free_percent is computed from disk.used_percent)
+  - id: disk_low_c
+    metric: disk.free_percent
+    where:
+      mount: "C:\\"
+    op: "<"
+    value: 10
+    for_seconds: 60
+    severity: critical

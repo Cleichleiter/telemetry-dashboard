@@ -1,0 +1,16 @@
+﻿app:
+  name: telemetry-dashboard
+
+storage:
+  type: sqlite
+  sqlite_path: data/telemetry.db
+
+collection:
+  hostname: auto
+  tags:
+    env: lab
+  collectors:
+    - cpu
+    - memory
+    - disk
+    - network
